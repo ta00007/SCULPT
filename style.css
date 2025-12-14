@@ -1,0 +1,853 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #f4f4f4;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    /* Darker glass effect */
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent: #fff;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Playfair Display', serif;
+    /* Serif for elegance */
+    --padding-sides: 5%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-heading);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    /* Enable vertical scroll */
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+#smooth-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#smooth-content {
+    /* Will be transformed via JS */
+    width: 100%;
+}
+
+/* Animations */
+/* 1. Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: width 0.2s, height 0.2s;
+    /* Slightly lagging movement handled by JS */
+}
+
+/* 2. Reveal Animations */
+.reveal-text {
+    overflow: hidden;
+    display: block;
+}
+
+.reveal-text span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-text.visible span {
+    transform: translateY(0);
+}
+
+/* 3. Image Reveal (Clip Path) */
+.img-box {
+    clip-path: inset(0 0 100% 0);
+    /* Hidden */
+    transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.img-box.visible {
+    clip-path: inset(0 0 0 0);
+    /* Visible */
+}
+
+/* 4. Marquee Section */
+.marquee-section {
+    padding: 60px 0;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* 5. Magnetic Hover State */
+.magnetic {
+    display: inline-block;
+    /* JS handles transform */
+}
+
+.char {
+    display: inline-block;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.char.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Background Animation Layer */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.overlay-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, var(--bg-color) 80%);
+    pointer-events: none;
+}
+
+.scrolling-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    /* Increased gap */
+    transform: rotate(-15deg) scale(1.6);
+    width: 150%;
+    margin-left: -25%;
+    opacity: 0.4;
+    /* Subtle background */
+}
+
+.card-row {
+    display: flex;
+    gap: 30px;
+    width: max-content;
+    animation: scroll-left 50s linear infinite;
+}
+
+.card-row.reverse {
+    animation-direction: reverse;
+}
+
+.bg-card {
+    width: 220px;
+    height: 300px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    /* Sharper corners for modern look */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: 300;
+    letter-spacing: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animations */
+/* 14. Page Wipe */
+.page-wipe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    z-index: 99999;
+    transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1);
+    transform-origin: top;
+}
+
+.page-wipe.active {
+    transform: scaleY(0);
+}
+
+/* 11. Scroll Progress */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 10000;
+}
+
+/* 13. Selection Color */
+::selection {
+    background: #fff;
+    color: #000;
+}
+
+/* 1. Logo Spread */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    transition: letter-spacing 0.5s ease;
+    cursor: pointer;
+}
+
+.logo:hover {
+    letter-spacing: 8px;
+    /* Spread effect */
+}
+
+/* 2. Link Sway (Nav Links) */
+.nav-left a,
+.nav-right a {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-left a::after,
+.nav-right a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #fff;
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-left a:hover::after,
+.nav-right a:hover::after {
+    transform: translateX(0);
+    transition-delay: 0.1s;
+}
+
+/* 3. Bag Pulse */
+.bag-count {
+    display: inline-block;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* 10. Click Ripple (Utility) */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+@keyframes scroll-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Main Layout */
+.main-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* Navigation */
+.top-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px var(--padding-sides);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 100;
+    mix-blend-mode: difference;
+    /* Ensures visibility based on bg */
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.nav-left a,
+.nav-right a {
+    text-decoration: none;
+    color: #fff;
+    margin: 0 15px;
+    font-size: 0.8rem;
+    transition: opacity 0.3s;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    opacity: 0.6;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-eyebrow {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-title {
+    font-size: 10vw;
+    line-height: 0.85;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Shuffling Deck */
+.shuffle-container {
+    position: relative;
+    /* Changed from absolute to flow below title */
+    margin: 40px auto;
+    /* Centered with spacing */
+    width: 320px;
+    height: 440px;
+    z-index: 5;
+    perspective: 1200px;
+}
+
+.card-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transform-origin: bottom center;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.4s ease,
+        z-index 0s linear 0.4s;
+    /* Z-index updates halfway */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+
+    /* Stack effect based on index */
+    /* Handled by JS mainly, but initial state: */
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+}
+
+.card.active {
+    z-index: 10;
+    transform: scale(1) translateY(0);
+}
+
+.card.shuffling {
+    /* Throw action */
+    transform: translateX(120%) rotate(15deg) scale(0.9);
+    opacity: 0;
+}
+
+/* Returning to back of stack */
+.card.reset {
+    transition: none;
+    transform: scale(0.9) translateY(20px);
+    opacity: 1;
+    z-index: 1;
+}
+
+.cta-scroll {
+    position: absolute;
+    bottom: 40px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Sections General */
+.content-section {
+    padding: 100px var(--padding-sides);
+    background: var(--bg-color);
+    /* Cover the scrolling cards eventually */
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 3rem;
+    font-weight: 300;
+    font-family: var(--font-body);
+    font-style: italic;
+}
+
+.section-header a {
+    color: var(--text-color);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 5px;
+}
+
+/* Product Slider */
+.horizontal-scroll-container {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    scrollbar-width: none;
+    /* Hide scrollbar Firefox */
+}
+
+.horizontal-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.product-card {
+    min-width: 280px;
+    cursor: pointer;
+}
+
+.product-card .img-box {
+    width: 100%;
+    height: 380px;
+    background: #222;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .img-box img {
+    transform: scale(1.05);
+    /* Zoom effect */
+}
+
+.product-card h3 {
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.product-card p {
+    color: rgba(255, 255, 255, 0.6);
+    font-family: var(--font-body);
+}
+
+/* Editorial */
+.editorial-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/col_minimal.png');
+    background-size: cover;
+    background-attachment: fixed;
+    text-align: center;
+    padding: 0 20px;
+    z-index: 10;
+    position: relative;
+}
+
+.editorial-content h2 {
+    font-family: var(--font-body);
+    font-size: 4vw;
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 15px 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Collections Grid */
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.collection-item {
+    height: 400px;
+    background-color: #222;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.collection-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    z-index: 1;
+}
+
+.col-content {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.collection-item.large {
+    grid-column: span 2;
+    height: 500px;
+}
+
+.collection-item:hover .col-content {
+    transform: translateY(-10px);
+}
+
+.col-content h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Reviews Section */
+.reviews-section {
+    padding: 100px var(--padding-sides);
+    background: var(--bg-color);
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.review-quote {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.review-author {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Footer (Updated z-index if needed) */
+.footer-section {
+    padding: 100px var(--padding-sides) 50px;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 10;
+    position: relative;
+}
+
+.newsletter-box {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.newsletter-box h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.newsletter-form {
+    margin-top: 30px;
+    display: inline-flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px;
+    outline: none;
+    width: 300px;
+    font-family: var(--font-heading);
+}
+
+.newsletter-form button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+}
+
+.socials a {
+    color: rgba(255, 255, 255, 0.4);
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* Group 2: Products */
+.product-card {
+    transition: transform 0.1s linear;
+    /* For tilt/skew */
+    position: relative;
+    overflow: hidden;
+}
+
+/* 6. Price Reveal */
+.product-card p {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.product-card:hover p {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* 9. Quick Add Button */
+.quick-add-btn {
+    position: absolute;
+    bottom: 20px;
+    /* Adjust based on card height */
+    left: 50%;
+    transform: translate(-50%, 100%);
+    background: #fff;
+    color: #000;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border: none;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .quick-add-btn {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* Group 4: Footer & Reviews */
+/* 19. Star Reveal */
+.stars {
+    color: var(--accent);
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.5s ease;
+}
+
+.review-card:hover .stars {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 17. Input Focus */
+.newsletter-form input {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    transition: border-bottom 0.3s;
+}
+
+.newsletter-form input:focus {
+    border-bottom: 1px solid #fff;
+}
+
+/* 18. Social Blobs (Base) */
+.social-link {
+    position: relative;
+    display: inline-block;
+    padding: 10px;
+}

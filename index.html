@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S C U L P T - Modern Fashion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Elegant Font Pairing -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- 14. Page Wipe Overlay -->
+    <div class="page-wipe"></div>
+
+    <!-- 11. Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Background Scrolling Container -->
+    <div class="background-container" id="bg-container">
+        <div class="scrolling-grid" id="scrolling-grid">
+            <!-- Cards will be injected here via JS -->
+        </div>
+        <div class="overlay-gradient"></div>
+    </div>
+
+    <!-- Main Navigation -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="#">Shop</a>
+            <a href="#">Collections</a>
+        </div>
+        <div class="logo magnetic">S C U L P T</div>
+        <div class="nav-right">
+            <a href="#">Search</a>
+            <a href="#" class="bag-link">Bag <span class="bag-count">(0)</span></a>
+        </div>
+    </header>
+
+    <!-- Content Wrapper to scroll over fixed background -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main class="main-wrapper">
+
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <p class="hero-eyebrow" data-speed="0.9">Spring / Summer '25</p>
+                        <h1 class="hero-title" data-speed="1.1">DEFINE<br>YOUR<br>AURA</h1>
+
+                        <!-- Shuffling Deck Section -->
+                        <section id="shuffle-section" class="shuffle-container">
+                            <div class="card-stack">
+                                <div class="card active" style="--i:1;">
+                                    <img src="assets/hero.png" alt="Fashion Mood 1">
+                                </div>
+                                <div class="card" style="--i:2;">
+                                    <img src="assets/tunic.png" alt="Fashion Mood 2">
+                                </div>
+                                <div class="card" style="--i:3;">
+                                    <img src="assets/blazer.png" alt="Fashion Mood 3">
+                                </div>
+                                <div class="card" style="--i:4;">
+                                    <img src="assets/col_minimal.png" alt="Fashion Mood 4">
+                                </div>
+                                <div class="card" style="--i:5;">
+                                    <img src="assets/hero.png" alt="Fashion Mood 5">
+                                </div>
+                            </div>
+                        </section>
+
+                        <a href="#new-arrivals" class="cta-scroll magnetic" data-speed="1.0">Explore Collection ↓</a>
+                    </div>
+                </section>
+
+                <!-- New Arrivals Section -->
+                <section class="content-section" id="new-arrivals">
+                    <div class="section-header" data-speed="1.1">
+                        <h2 class="reveal-text">New Arrivals</h2>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="horizontal-scroll-container">
+                        <div class="product-card">
+                            <div class="img-box">
+                                <img src="assets/tunic.png" alt="Silk Tunic">
+                            </div>
+                            <h3>Silk Tunic</h3>
+                            <p>$350</p>
+                        </div>
+                        <div class="product-card" style="margin-top: 50px;"> <!-- Staggered layout -->
+                            <div class="img-box">
+                                <img src="assets/blazer.png" alt="Structured Blazer">
+                            </div>
+                            <h3>Structured Blazer</h3>
+                            <p>$890</p>
+                        </div>
+                        <div class="product-card">
+                            <div class="img-box">
+                                <img src="assets/trousers.png" alt="Wide Leg Trousers">
+                            </div>
+                            <h3>Wide Leg Trousers</h3>
+                            <p>$420</p>
+                        </div>
+                        <div class="product-card">
+                            <div class="img-box">
+                                <img src="assets/loafers.png" alt="Leather Loafers">
+                                <button class="quick-add-btn">Add to Bag</button>
+                            </div>
+                            <h3>Leather Loafers</h3>
+                            <p>$550</p>
+                        </div>
+                        <!-- New Added Products -->
+                        <div class="product-card" style="margin-top: 50px;">
+                            <div class="img-box">
+                                <img src="assets/hero.png" alt="Midnight Ensemble">
+                                <button class="quick-add-btn">Add to Bag</button>
+                            </div>
+                            <h3>Midnight Ensemble</h3>
+                            <p>$1,200</p>
+                        </div>
+                        <div class="product-card">
+                            <div class="img-box">
+                                <img src="assets/col_minimal.png" alt="Architectural Coat">
+                                <button class="quick-add-btn">Add to Bag</button>
+                            </div>
+                            <h3>Architectural Coat</h3>
+                            <p>$850</p>
+                        </div>
+                        <div class="product-card" style="margin-top: 50px;">
+                            <div class="img-box">
+                                <img src="assets/blazer.png" alt="Structured Noir">
+                                <button class="quick-add-btn">Add to Bag</button>
+                            </div>
+                            <h3>Structured Noir</h3>
+                            <p>$980</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Editorial / Brand Statement -->
+                <section class="editorial-section">
+                    <div class="editorial-content" data-speed="1.2">
+                        <h2 class="reveal-text">"Fashion is the armor to survive the reality of everyday life."</h2>
+                        <p>— Bill Cunningham</p>
+                        <button class="btn-outline magnetic">Read The Journal</button>
+                    </div>
+                </section>
+
+                <!-- Marquee Section -->
+                <div class="marquee-section">
+                    <div class="marquee-track">
+                        <span>LUXURY REDEFINED — SPRING COLLECTION — AVANT GARDE — TIMELESS ELEGANCE — </span>
+                        <span>LUXURY REDEFINED — SPRING COLLECTION — AVANT GARDE — TIMELESS ELEGANCE — </span>
+                    </div>
+                </div>
+
+                <!-- Collections Grid -->
+                <section class="content-section">
+                    <div class="section-header" data-speed="1.0">
+                        <h2 class="reveal-text">Collections</h2>
+                    </div>
+                    <div class="collections-grid">
+                        <div class="collection-item large" style="background-image: url('assets/col_minimal.png');"
+                            data-speed="1.1">
+                            <div class="col-content">
+                                <h3>Minimalist</h3>
+                                <p>The art of less.</p>
+                            </div>
+                        </div>
+                        <div class="collection-item"
+                            style="background-image: url('assets/hero.png'); background-position: top;"
+                            data-speed="1.0">
+                            <div class="col-content">
+                                <h3>Evening</h3>
+                                <p>After dark elegance.</p>
+                            </div>
+                        </div>
+                        <div class="collection-item"
+                            style="background-image: url('assets/blazer.png'); background-position: center;"
+                            data-speed="1.2">
+                            <div class="col-content">
+                                <h3>Accessories</h3>
+                                <p>Final touches.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reviews / Testimonials -->
+                <section class="reviews-section">
+                    <div class="section-header" style="margin-bottom: 60px;">
+                        <h2>Clientele</h2>
+                    </div>
+                    <div class="reviews-grid">
+                        <div class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="review-quote">"The silhouette is unmatched. A true masterpiece of modern drapery."
+                            </p>
+                            <p class="review-author">— Elena V., Vogue Editor</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="review-quote">"Sculpt isn't just clothing; it's an architectural statement."</p>
+                            <p class="review-author">— Julian K., Creative Director</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="review-quote">"Minimalism with a soul. The fabric feels like a second skin."</p>
+                            <p class="review-author">— Sarah M., Architect</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Newsletter -->
+                <footer class="footer-section">
+                    <div class="newsletter-box">
+                        <h3>Join the Inner Circle</h3>
+                        <p>Unlock early access to drops and exclusive content.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Email Address">
+                            <button type="button">→</button>
+                        </form>
+                    </div>
+                    <div class="footer-links">
+                        <span>© 2025 <span class="footer-logo-text">SCULPT</span> Studios</span>
+                        <div class="socials">
+                            <a href="#" class="social-link" data-text="IG">IG</a>
+                            <a href="#" class="social-link" data-text="TW">TW</a>
+                            <a href="#" class="social-link" data-text="PI">PI</a>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
